@@ -19,6 +19,7 @@ A subset of the EuroSAT RGB dataset containing 2,500 images across five classes,
 - Used an 80:20 training-testing split.
 - Implemented three classifiers: Linear SVM, KNN (k = 5) and Random Forest (50 trees).
 - Evaluated performance using accuracy, precision, recall, F1-score and confusion matrices.
+- Added a single-image prediction module to classify external satellite images using all three trained models.
 
 ## Results
 
