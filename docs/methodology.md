@@ -36,3 +36,11 @@ The trained classifiers were evaluated on the held-out test dataset using:
 The performance of all three classifiers was compared using their test accuracy and class-wise evaluation metrics.
 
 SVM achieved the highest overall accuracy of 94.4%, followed by KNN at 94.0% and Random Forest at 93.8%.
+
+## 7. Single-Image Prediction
+
+A prediction module was added to test individual satellite images outside the training workflow. The selected image undergoes the same 10-feature extraction process used during model training.
+
+The extracted features are standardized using the training dataset parameters for SVM and KNN. Random Forest uses the original feature values.
+
+All three trained classifiers generate a land-cover prediction for the selected image.
