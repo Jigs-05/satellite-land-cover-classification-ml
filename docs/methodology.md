@@ -1,36 +1,38 @@
 # Project Methodology
 
-## 1. Dataset
-The project will use the EuroSAT RGB satellite image dataset. Images will be organized according to their land-cover categories.
+## 1. Dataset Preparation
+A subset of the EuroSAT RGB dataset containing 2,500 images was used. The images belong to five land-cover classes: AnnualCrop, Forest, Industrial, Residential and River, with 500 images per class.
 
-## 2. Image Preprocessing
-- Load RGB satellite images.
-- Resize images to a consistent dimension if required.
-- Convert images into numerical feature representations.
-- Prepare the extracted features and corresponding labels.
+The dataset was divided into 80% training data and 20% testing data.
 
-## 3. Feature Extraction
-Extract useful image features, initially focusing on:
-- Colour features.
-- Texture features.
-- Statistical image features.
+## 2. Image Processing and Feature Extraction
+Each RGB image was processed to extract ten features:
 
-## 4. Model Development
-Train and compare the following machine learning algorithms:
-- Support Vector Machine (SVM).
-- K-Nearest Neighbors (KNN).
-- Random Forest.
+- **Colour features:** Mean and standard deviation of the red, green and blue channels.
+- **Texture features:** Contrast, correlation, energy and homogeneity calculated using the Gray-Level Co-occurrence Matrix (GLCM).
+
+These features were combined into a numerical feature matrix for classification.
+
+## 3. Model Development
+Three machine learning classifiers were implemented:
+
+- **Support Vector Machine (SVM):** Linear kernel with ECOC for multiclass classification.
+- **K-Nearest Neighbors (KNN):** Five nearest neighbors.
+- **Random Forest:** An ensemble of 50 decision trees.
+
+## 4. Feature Standardization
+The extracted features were standardized using the mean and standard deviation calculated from the training data. The same values were then applied to the test data. This was done for SVM and KNN; Random Forest was trained using the original features.
 
 ## 5. Model Evaluation
-Evaluate the trained models using:
-- Accuracy.
-- Precision.
-- Recall.
-- F1-score.
-- Confusion matrix.
+The trained classifiers were evaluated on the held-out test dataset using:
 
-## 6. Unseen Image Testing
-Use the selected trained model to predict the land-cover category of images that were not used during training.
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion matrix
 
-## 7. Model Comparison
-Compare the performance of the selected algorithms and identify the most suitable model for the classification task.
+## 6. Model Comparison
+The performance of all three classifiers was compared using their test accuracy and class-wise evaluation metrics.
+
+SVM achieved the highest overall accuracy of 94.4%, followed by KNN at 94.0% and Random Forest at 93.8%.
