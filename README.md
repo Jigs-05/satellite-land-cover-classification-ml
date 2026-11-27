@@ -16,6 +16,7 @@ Five land-cover classes are considered:
 3. Feature standardization using training data.
 4. Training and testing of three machine learning classifiers.
 5. Performance evaluation using accuracy, precision, recall, F1-score and confusion matrices.
+6. Single-image prediction using the trained SVM, KNN and Random Forest models.
 
 ## Machine Learning Models
 - Support Vector Machine (SVM)
