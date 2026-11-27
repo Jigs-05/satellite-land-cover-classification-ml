@@ -4,26 +4,29 @@
 Satellite Land-Cover Classification Using Machine Learning
 
 ## Objective
-The objective of this project is to develop a machine learning system that classifies satellite images into different land-cover categories using extracted image features.
+To classify satellite images into different land-cover categories using image processing and traditional machine learning techniques.
 
-## Problem Statement
-Satellite imagery contains valuable information about Earth's surface. Manually identifying land-cover types across large image collections can be time-consuming. This project explores how machine learning algorithms can automate this classification process.
+## Dataset
+A subset of the EuroSAT RGB dataset containing 2,500 images across five classes, with 500 images per class:
+- AnnualCrop
+- Forest
+- Industrial
+- Residential
+- River
 
-## Project Scope
-The project will initially focus on RGB satellite images and a manageable set of land-cover classes.
+## Methodology
+- Extracted 10 image features, including RGB statistical features and GLCM texture features.
+- Used an 80:20 training-testing split.
+- Implemented three classifiers: Linear SVM, KNN (k = 5) and Random Forest (50 trees).
+- Evaluated performance using accuracy, precision, recall, F1-score and confusion matrices.
 
-The implementation will include:
-- Image preprocessing and feature extraction.
-- Training and testing machine learning models.
-- Comparing SVM, K-Nearest Neighbors (KNN), and Random Forest.
-- Evaluating model performance using standard classification metrics.
-- Testing the trained model on previously unseen images.
+## Results
 
-## Tools and Technologies
-- MATLAB
-- Machine Learning Toolbox
-- GitHub
-- EuroSAT RGB dataset (to be added later)
+| Model | Test Accuracy |
+|---|---:|
+| SVM | 94.4% |
+| KNN | 94.0% |
+| Random Forest | 93.8% |
 
-## Expected Outcome
-A trained and evaluated machine learning model capable of predicting the land-cover category of an input satellite image.
+## Tools
+MATLAB, Image Processing Toolbox, Statistics and Machine Learning Toolbox.
