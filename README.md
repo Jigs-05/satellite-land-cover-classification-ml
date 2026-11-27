@@ -48,7 +48,5 @@ Detailed evaluation results and visualizations are available in the [`results`](
 ## Dataset
 The project uses a reduced subset of the EuroSAT RGB dataset containing 2,500 images across five land-cover classes (500 images per class).
 
-The dataset is not included in this repository.
+The dataset is not included in this repository due to its size.
 
-## Note
-This is an academic machine learning project focused on satellite image classification using handcrafted image features and traditional machine learning algorithms.
