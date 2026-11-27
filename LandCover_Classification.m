@@ -222,3 +222,80 @@ save('Performance_Metrics.mat', ...
     'SVM_Results', 'KNN_Results', 'RF_Results');
 
 disp('Performance metrics saved.');
+
+%% Single Image Prediction Demo
+
+disp('Select a satellite image for prediction.');
+
+[file, path] = uigetfile( ...
+    {'*.jpg;*.jpeg;*.png;*.tif;*.tiff', ...
+    'Satellite Images (*.jpg, *.png, *.tif)'}, ...
+    'Select a Satellite Image');
+
+if isequal(file, 0)
+    disp('No image selected.');
+else
+
+    % Read selected image
+    testImg = imread(fullfile(path, file));
+
+    % Ensure RGB format
+    if size(testImg, 3) == 1
+        testImg = repmat(testImg, [1 1 3]);
+    elseif size(testImg, 3) == 4
+        testImg = testImg(:,:,1:3);
+    end
+
+    % Extract the same 10 features
+    imgDouble = im2double(testImg);
+
+    testFeatures = zeros(1, 10);
+
+    % Color features
+    testFeatures(1:3) = squeeze(mean(mean(imgDouble,1),2))';
+    testFeatures(4:6) = squeeze(std(reshape(imgDouble,[],3),0,1));
+
+    % Texture features
+    grayImg = rgb2gray(testImg);
+
+    glcm = graycomatrix(grayImg, 'Offset', [0 1]);
+
+    stats = graycoprops(glcm, ...
+        {'Contrast','Correlation','Energy','Homogeneity'});
+
+    corrValue = stats.Correlation;
+
+    if ~isfinite(corrValue)
+        corrValue = 0;
+    end
+
+    testFeatures(7:10) = [stats.Contrast, ...
+        corrValue, stats.Energy, stats.Homogeneity];
+
+    % Standardize features for SVM and KNN
+    testFeaturesZ = (testFeatures - mu) ./ sigma;
+
+    % Predict using all three classifiers
+    predSVM = predict(svmModel, testFeaturesZ);
+    predKNN = predict(knnModel, testFeaturesZ);
+    predRF = categorical(predict(rfModel, testFeatures));
+
+    % Display predictions
+    figure('Name', 'Satellite Image Prediction');
+
+    imshow(testImg);
+    title('Selected Satellite Image');
+
+    disp('SINGLE IMAGE PREDICTION RESULTS');
+
+    Prediction = [string(predSVM); ...
+        string(predKNN); ...
+        string(predRF)];
+
+    Model = ["SVM"; "KNN"; "Random Forest"];
+
+    PredictionResults = table(Model, Prediction);
+
+    disp(PredictionResults);
+
+end
